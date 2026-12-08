@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather · Glassmorphism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style (4).css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="orb o1"></i><i class="orb o2"></i>
+</div>
+
+<!-- общие градиенты для SVG-иконок -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gSun" cx="35%" cy="30%"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#ffb81f"/></radialGradient>
+    <linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c6ee"/></linearGradient>
+    <radialGradient id="gMoon" cx="35%" cy="30%"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#d9c27a"/></radialGradient>
+  </defs>
+</svg>
+
+<main class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>Weather</h1>
+      <p>Glassmorphism style</p>
+    </div>
+    <form id="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Найти город…" aria-label="Название города">
+      <button type="submit">Поиск</button>
+      <ul id="suggest" hidden></ul>
+    </form>
+  </header>
+
+  <section class="now" aria-live="polite">
+    <div id="icon" class="big-icon"></div>
+    <div class="main">
+      <h2 id="city">—</h2>
+      <div class="temp">
+        <span id="temp">--</span>
+        <div class="unit" role="group" aria-label="Единицы температуры">
+          <button type="button" data-unit="C" class="on">°C</button>
+          <span>|</span>
+          <button type="button" data-unit="F">°F</button>
+        </div>
+      </div>
+      <p id="desc">Загрузка…</p>
+    </div>
+    <dl class="stats">
+      <div><dt>Осадки:</dt><dd id="precip">–</dd></div>
+      <div><dt>Влажность:</dt><dd id="hum">–</dd></div>
+      <div><dt>Ветер:</dt><dd id="wind">–</dd></div>
+      <div><dt id="hl-label">Макс / мин:</dt><dd id="hl">–</dd></div>
+    </dl>
+  </section>
+
+  <section id="days" class="days" aria-label="Прогноз на 4 дня"></section>
+  <p id="status" class="status" role="status"></p>
+  <p class="credit">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
